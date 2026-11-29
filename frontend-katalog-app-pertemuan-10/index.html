@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk UMKM — Halaman User</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Navigasi Utama">
+        <div class="nav-brand">Katalog UMKM</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Katalog User</a>
+            <a href="dashboard_admin.html" class="btn-nav">Dashboard Admin</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Produk Unggulan</h1>
+        <p>Temukan hasil pertanian, bibit, dan pupuk langsung dari mitra UMKM.</p>
+    </header>
+
+    <main>
+        <section class="search-bar row" aria-label="Pencarian Produk">
+            <input type="text" id="user-search-input" placeholder="Cari nama produk pertanian..." style="flex: 1;">
+            <button id="btn-user-search" type="button">Cari</button>
+            <button id="btn-user-reset" type="button" class="btn-secondary">Reset</button>
+        </section>
+
+        <section id="user-catalog-grid" class="product-grid" aria-label="Daftar Katalog Produk">
+            <p>Memuat katalog produk dari server...</p>
+        </section>
+
+        <nav class="pagination-bar row" aria-label="Navigasi Halaman Katalog">
+            <span id="user-pagination-info">Halaman 1 dari 1 (Total: 0 produk)</span>
+            <div>
+                <button id="btn-user-prev" type="button" disabled>&laquo; Sebelumnya</button>
+                <button id="btn-user-next" type="button" disabled>Berikutnya &raquo;</button>
+            </div>
+        </nav>
+    </main>
+
+    <footer style="margin-top: 32px; text-align: center; color: #64748b; font-size: 13px;">
+        <p>&copy; 2026 Sistem Katalog Produk UMKM — REST API Flask &amp; MySQL</p>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>

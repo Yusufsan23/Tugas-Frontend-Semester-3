@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Katalog UMKM</title>
+    <link rel="stylesheet" href="assets/css/style_dashboard.css">
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Navigasi Admin">
+        <div class="nav-brand">Admin Panel</div>
+        <div class="nav-links">
+            <a href="index.html">Lihat Halaman User</a>
+            <a href="admin.html" class="active">Dashboard Admin</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="margin-bottom: 18px;">
+        <h1>Dashboard Admin Katalog UMKM</h1>
+        <p>Kelola transaksi kategori-produk, pencarian, paginasi, dan inventaris database.</p>
+    </header>
+
+    <main>
+        <section class="stats-row" aria-label="Ringkasan Statistik Database">
+            <article class="stat-box">
+                <span>Total Produk di Database</span>
+                <strong id="stat-total-products">0</strong>
+            </article>
+            <article class="stat-box">
+                <span>Total Kategori Relasi</span>
+                <strong id="stat-total-categories">0</strong>
+            </article>
+        </section>
+
+        <section class="card" aria-labelledby="form-heading">
+            <h2 id="form-heading">1. Tambah Transaksi Multi-Tabel (Kategori + Produk)</h2>
+            <form id="transaction-form" class="row">
+                <input type="text" id="category_name" placeholder="Nama Kategori (misal: Pupuk)" required>
+                <input type="text" id="product_name" placeholder="Nama Produk (misal: Pupuk NPK)" required>
+                <input type="number" id="price" placeholder="Harga (Rp)" required>
+                <input type="number" id="stock" placeholder="Stok" value="10" required style="width: 90px;">
+                <button type="submit" id="btn-submit">Simpan (POST)</button>
+                <button type="button" id="btn-cancel-edit" class="btn-secondary" style="display:none;">Batal</button>
+            </form>
+            <small id="feedback-msg"></small>
+        </section>
+
+        <section aria-label="Manajemen Data Produk">
+            <h2>2. Manajemen Data Produk (CRUD, Pagination &amp; Search)</h2>
+            <div class="row">
+                <input type="text" id="search-input" placeholder="Cari nama produk (ilike)..." style="flex: 1;">
+                <button id="btn-search" type="button">Cari (GET)</button>
+                <button id="btn-reset" type="button" class="btn-secondary">Reset</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori (1:N)</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="product-tbody">
+                    <tr>
+                        <td colspan="6">Memuat data dari server Flask...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <nav class="pagination-bar row" aria-label="Navigasi Halaman Tabel">
+                <span id="pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+                <div>
+                    <button id="btn-prev" type="button" disabled>&laquo; Sebelumnya</button>
+                    <button id="btn-next" type="button" disabled>Berikutnya &raquo;</button>
+                </div>
+            </nav>
+        </section>
+    </main>
+
+    <footer style="margin-top: 32px; text-align: center; color: #64748b; font-size: 13px;">
+        <p>&copy; 2026 Dashboard Admin UMKM — Fullstack Flask &amp; MySQL</p>
+    </footer>
+
+    <script type="module" src="assets/js/admin.js"></script>
+</body>
+
+</html>

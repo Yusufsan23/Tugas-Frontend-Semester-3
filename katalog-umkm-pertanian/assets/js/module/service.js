@@ -1,7 +1,8 @@
 // Menggunakan localStorage untuk Data Persistence
 let agriculturalProducts = JSON.parse(localStorage.getItem('umkm_products')) || [
     { id: 1, name: 'Bibit Jagung Manis Super', category: 'Bibit', price: 75000 },
-    { id: 2, name: 'Pupuk NPK Organik', category: 'Pupuk', price: 120000 }
+    { id: 2, name: 'Pupuk NPK Organik', category: 'Pupuk', price: 120000 },
+    { id: 3, name: 'Alat Penyemprot Hama', category: 'Alat Tani', price: 250000 }
 ];
 
 const saveToStorage = () => localStorage.setItem('umkm_products', JSON.stringify(agriculturalProducts));
