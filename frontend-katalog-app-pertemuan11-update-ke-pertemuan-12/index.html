@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk — Async/Await & UI State Management</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <header
+        style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #cbd5e1;">
+        <div>
+            <strong style="font-size: 16px; color: #1e3a8a;">Dashboard Katalog Produk UMKM</strong>
+        </div>
+        <button type="button" id="btn-logout" class="btn-del"
+            style="padding: 8px 14px; font-size: 13.5px;">Logout</button>
+    </header>
+    <h2>1. Input Transaksi Multi-Tabel (Dengan Validasi Client-Side)</h2>
+    <div class="card">
+        <form id="transaction-form" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="category_name">Nama Kategori *</label>
+
+                    <input type="text" id="category_name" placeholder="Minimal 3 karakter" required>
+                    <div id="cat-error" class="error-msg" role="alert"></div>
+                </div>
+                <div class="form-group">
+                    <label for="product_name">Nama Produk *</label>
+
+                    <input type="text" id="product_name" placeholder="Minimal 3 karakter" required>
+                    <div id="prod-error" class="error-msg" role="alert"></div>
+                </div>
+                <div class="form-group">
+                    <label for="price">Harga Satuan (Rp) *</label>
+
+                    <input type="number" id="price" placeholder="Minimal Rp 100" required>
+                    <div id="price-error" class="error-msg" role="alert"></div>
+
+                </div>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 12px; align-items: center;">
+                <button type="submit" id="btn-submit">Simpan Transaksi (POST)</button>
+                <small id="feedback-msg" style="font-weight: 600;"></small>
+            </div>
+        </form>
+    </div>
+    <h2>2. Daftar Katalog Produk (Live Search Debounce &amp; Web Storage)</h2>
+    <div class="row">
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+            <label for="search-input">Pencarian Real-Time (Tersimpan Otomatis)</label>
+            <input type="search" id="search-input" placeholder="Ketik nama produk (jeda 400ms)..." autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="per-page-select">Tampil Per Halaman</label>
+            <select id="per-page-select" autocomplete="off">
+                <option value="5">5 Item</option>
+                <option value="10">10 Item</option>
+                <option value="20">20 Item</option>
+            </select>
+        </div>
+        <button id="btn-reset" type="button" class="btn-secondary">Reset Filter</button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="product-tbody"></tbody>
+    </table>
+    <div class="row" style="margin-top: 12px; justify-content: space-between; align-items: center;">
+        <span id="pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+        <div>
+            <button id="btn-prev" type="button" disabled>&laquo; Sebelumnya</button>
+            <button id="btn-next" type="button" disabled>Berikutnya &raquo;</button>
+        </div>
+    </div>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>
